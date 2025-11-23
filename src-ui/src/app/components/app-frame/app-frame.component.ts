@@ -73,7 +73,7 @@ import { ToastsDropdownComponent } from './toasts-dropdown/toasts-dropdown.compo
 export class AppFrameComponent
   extends ComponentWithPermissions
   implements OnInit, ComponentCanDeactivate
-{
+  {
   router = inject(Router)
   private activatedRoute = inject(ActivatedRoute)
   private openDocumentsService = inject(OpenDocumentsService)
@@ -304,5 +304,13 @@ export class AppFrameComponent
       this.settingsService.get(SETTINGS_KEYS.SIDEBAR_VIEWS_SHOW_COUNT) &&
       !this.settingsService.organizingSidebarSavedViews
     )
+  }
+
+  onAvatarError(event: Event) {
+    // If the avatar image fails to load, clear it from the user object
+    // so the default icon will be shown instead
+    if (this.settingsService.currentUser) {
+      this.settingsService.currentUser.picture = undefined
+    }
   }
 }

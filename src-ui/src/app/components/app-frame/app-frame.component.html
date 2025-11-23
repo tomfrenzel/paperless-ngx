@@ -32,8 +32,13 @@
   <ul ngbNav class="order-sm-3">
     <pngx-toasts-dropdown></pngx-toasts-dropdown>
     <li ngbDropdown class="nav-item dropdown">
-      <button class="btn ps-1 border-0" id="userDropdown" ngbDropdownToggle>
+      <button class="btn ps-1 border-0 d-flex align-items-center" id="userDropdown" ngbDropdownToggle>
+        @if (settingsService.currentUser?.picture) {
+        <img [src]="settingsService.currentUser.picture" alt="Profile" class="user-avatar"
+          (error)="onAvatarError($event)" />
+        } @else {
         <i-bs width="1.3em" height="1.3em" name="person-circle"></i-bs>
+        }
         <span class="small ms-2 d-none d-sm-inline">
           {{this.settingsService.displayName}}
         </span>

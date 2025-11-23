@@ -2420,6 +2420,20 @@ class UiSettingsView(GenericAPIView):
         if len(user.last_name) > 0:
             user_resp["last_name"] = user.last_name
 
+        # Include OIDC profile picture if available
+        try:
+            from allauth.socialaccount.models import SocialAccount
+
+            social_account = SocialAccount.objects.filter(user=user).first()
+            if social_account and isinstance(social_account.extra_data, dict):
+                picture_url = social_account.extra_data.get("userinfo", {}).get("picture")
+                if isinstance(picture_url, str) and picture_url.startswith(
+                    ("http://", "https://"),
+                ):
+                    user_resp["picture"] = picture_url
+        except ImportError:
+            pass
+
         # strip <app_label>.
         roles = map(lambda perm: re.sub(r"^\w+.", "", perm), user.get_all_permissions())
         return Response(
